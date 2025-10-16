@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>6 Trig Function Quizzes</title>
+<style>
+  :root{
+    --bg-dark:#200303;
+    --panel:#3b0f14;
+    --accent:#ff3b3b;
+    --muted:#ff8a8a;
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.04);
+    --success:#7efc7e;
+    --danger:#ff8b8b;
+    --glow: 0 10px 30px rgba(255,59,59,0.18);
+    --radius:14px;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background: radial-gradient(1200px 600px at 10% 10%, rgba(255,59,59,0.06), transparent 10%), linear-gradient(180deg,var(--bg-dark),#120101); color:#fff;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:28px auto;padding:22px;border-radius:18px;background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));box-shadow:0 12px 50px rgba(0,0,0,0.7);position:relative;overflow:hidden}
+  /* particle layer sits behind content */
+  #particleLayer{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.12}
+  header{display:flex;align-items:center;gap:16px;z-index:2;position:relative}
+  .logo{width:82px;height:82px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#b70505);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;box-shadow:var(--glow)}
+  h1{margin:0;font-size:28px;letter-spacing:0.4px}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+  .tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;z-index:2;position:relative}
+  .tab{padding:10px 14px;border-radius:12px;background:var(--glass);cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:transform .12s,box-shadow .12s,background .12s;color:#ffdcdc}
+  .tab.active{background:linear-gradient(90deg,var(--accent),#b01a1a);box-shadow:0 10px 30px rgba(255,59,59,0.16);transform:translateY(-6px)}
+  .content{margin-top:20px;display:grid;grid-template-columns:1fr 360px;gap:20px;z-index:2;position:relative}
+  .panel{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .question{font-size:18px;margin-bottom:14px}
+  .options{display:flex;flex-direction:column;gap:10px;transition:all .12s}
+  .option{padding:12px 14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:transform .08s,box-shadow .12s,background .12s;display:flex;align-items:center;gap:10px}
+  .option:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+  .option.correct{outline:3px solid rgba(126,252,126,0.12);background:linear-gradient(90deg, rgba(126,252,126,0.06), rgba(255,255,255,0.02));box-shadow:0 10px 30px rgba(126,252,126,0.06)}
+  .option.wrong{outline:3px solid rgba(255,139,139,0.08);background:linear-gradient(90deg, rgba(255,139,139,0.04), rgba(255,255,255,0.02));box-shadow:0 10px 30px rgba(255,139,139,0.04)}
+  .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+  button.btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:600;cursor:pointer;box-shadow:var(--glow);transition:transform .12s,box-shadow .18s}
+  button.btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(255,59,59,0.26)}
+  button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:9px 12px;border-radius:9px;color:var(--muted);cursor:pointer}
+  .side{position:relative}
+  .score{font-size:44px;font-weight:800;line-height:1;margin:6px 0}
+  .meta{color:var(--muted);font-size:13px}
+  .progress{height:14px;background:var(--glass-2);border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,0.02)}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ff7b7b);transition:width .6s cubic-bezier(.2,.9,.2,1)}
+  .question-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .qbtn{width:36px;height:36px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);display:inline-grid;place-items:center;cursor:pointer;transition:transform .12s}
+  .qbtn.correct{background:linear-gradient(90deg,#2f7a2f,#5adf5a)}
+  .qbtn.wrong{background:linear-gradient(90deg,#7a2f2f,#ff8b8b)}
+  footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+  .sparkles{position:absolute;right:-30px;top:-30px;width:140px;height:140px;pointer-events:none;opacity:0.12;background:radial-gradient(circle at 30% 30%, #fff 0px, rgba(255,255,255,0.02) 8px, transparent 40%), conic-gradient(from 20deg at 60% 60%, rgba(255,59,59,0.15), transparent 120deg)}
+  /* glow/pulse */
+  .pulse { animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 6px 18px rgba(255,59,59,0.12)}50%{box-shadow:0 22px 60px rgba(255,59,59,0.22)}100%{box-shadow:0 6px 18px rgba(255,59,59,0.12)}}
+  /* small responsive */
+  @media(max-width:980px){.content{grid-template-columns:1fr}.side{order:2}}
+  /* choice letter style */
+  .choice-letter{width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,0.15);display:inline-grid;place-items:center;font-weight:700;color:#ffdcdc}
+</style>
+</head>
+<body>
+  <div class="wrap" role="application" aria-label="Crimson Trig Quizzes">
+    <canvas id="particleLayer"></canvas>
+
+    <header>
+      <div class="logo">CR</div>
+      <div>
+        <h1>6 Trig Function Quizzes</h1>
+        <p class="lead">have fun!</p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Quiz tabs">
+      <div class="tab active" data-quiz="sin" role="tab" tabindex="0">sin</div>
+      <div class="tab" data-quiz="cos" role="tab" tabindex="0">cos</div>
+      <div class="tab" data-quiz="tan" role="tab" tabindex="0">tan</div>
+      <div class="tab" data-quiz="csc" role="tab" tabindex="0">csc</div>
+      <div class="tab" data-quiz="sec" role="tab" tabindex="0">sec</div>
+      <div class="tab" data-quiz="cot" role="tab" tabindex="0">cot</div>
+    </div>
+
+    <div class="content">
+      <div class="panel quiz-panel" aria-live="polite">
+        <div id="quizHeader" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <div id="quizTitle" style="font-weight:700;font-size:20px">sin quiz</div>
+            <div class="meta" id="quizDesc">Aim perfect score :)</div>
+          </div>
+          <div class="meta">Tab: <span id="currentTab">sin</span></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0 18px">
+
+        <div id="questionArea">
+          <div class="question" id="questionText">Loading...</div>
+          <div class="options" id="options"></div>
+          <div class="controls">
+            <button class="btn pulse" id="nextBtn">Submit / Next</button>
+            <button class="ghost" id="revealBtn">Reveal Answer</button>
+            <button class="ghost" id="resetBtn">Reset Quiz</button>
+            <div style="flex:1"></div>
+            <div class="meta">Question <strong id="qIndex">1</strong> / <strong id="qTotal">10</strong></div>
+          </div>
+        </div>
+
+        <div class="question-nav" id="questionNav"></div>
+
+      </div>
+
+      <div class="panel side">
+        <div class="sparkles"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="meta">Score</div>
+            <div class="score" id="score">0</div>
+            <div class="meta" id="resultText">Not started</div>
+          </div>
+          <div style="text-align:right">
+            <div class="meta">Time</div>
+            <div id="timer" class="score">00:00</div>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+        <div style="margin-top:12px">
+          <div class="meta">Jump to question</div>
+          <div id="navGrid" class="question-nav"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ghost" id="showAnswerKey">Show Answer Key</button>
+          <button class="ghost" id="shuffleBtn">Shuffle Questions</button>
+          <button class="ghost" id="randomizeOptions">Shuffle Options</button>
+        </div>
+        <footer>GROUP 3 MATH</footer>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ----------------------
+   QUIZ DATA (10 q each)
+   ---------------------- */
+const QUIZZES = {
+  sin: [
+    {q:"What is the value of sin(π/4)?", a:["1/2","√2/2","√3/2","0"], correct:1},
+    {q:"sin(30°) = ?", a:["1/2","√3/2","√2/2","1"], correct:0},
+    {q:"sin(π/6) equals", a:["1/2","√3/2","√2/2","√3/3"], correct:0},
+    {q:"Which of these is in the range of sine?", a:["-1","2","-2","3"], correct:0},
+    {q:"sin(270°) = ?", a:["-1","1","0","√2/2"], correct:0},
+    {q:"If sin(x)=0, x could be", a:["0","π/2","π/4","π/3"], correct:0},
+    {q:"sin(45°) value", a:["√2/2","√3/2","1/2","√6/2"], correct:0},
+    {q:"sin(π) equals", a:["0","1","-1","√2/2"], correct:0},
+    {q:"sin(150°) = ?", a:["1/2","√3/2","-1/2","√2/2"], correct:0},
+    {q:"sin is an odd or even function?", a:["Odd","Even","Neither","Both"], correct:0}
+  ],
+  cos: [
+    {q:"cos(0) = ?", a:["1","0","-1","√2/2"], correct:0},
+    {q:"cos(60°) equals", a:["1/2","√3/2","0","-1/2"], correct:0},
+    {q:"Range of cosine is", a:["[-1,1]","[0,1]","[-2,2]","( -∞,∞)"] , correct:0},
+    {q:"cos(π) = ?", a:["-1","1","0","√2/2"], correct:0},
+    {q:"cos(90°) = ?", a:["0","1","-1","√3/2"], correct:0},
+    {q:"cos is even or odd?", a:["Even","Odd","Neither","Both"], correct:0},
+    {q:"cos(45°) = ?", a:["√2/2","√3/2","1/2","√6/2"], correct:0},
+    {q:"If cos(x)=0, x could be", a:["π/2","0","π/3","π/6"], correct:0},
+    {q:"cos(120°) = ?", a:["-1/2","1/2","-√3/2","√3/2"], correct:0},
+    {q:"cos(30°) = ?", a:["√3/2","1/2","√2/2","√6/2"], correct:0}
+  ],
+  tan: [
+    {q:"tan(45°) = ?", a:["1","0","-1","√3"], correct:0},
+    {q:"tan(0) = ?", a:["0","1","√3","-1"], correct:0},
+    {q:"tan is undefined at which angle?", a:["90°","0°","45°","30°"], correct:0},
+    {q:"tan(135°) = ?", a:["-1","1","0","√3"], correct:0},
+    {q:"tan(30°) = ?", a:["1/√3","√3","1","√2/2"], correct:0},
+    {q:"tan(60°) = ?", a:["√3","1/√3","√2","√6/2"], correct:0},
+    {q:"tan is odd or even?", a:["Odd","Even","Neither","Both"], correct:0},
+    {q:"tan(180°) = ?", a:["0","1","-1","Undefined"], correct:0},
+    {q:"tan(210°) = ?", a:["1/√3","√3","-1","0"], correct:2},
+    {q:"Which identity is true?", a:["tan = sin/cos","tan = cos/sin","tan = sec*csc","tan = sin*sec"], correct:0}
+  ],
+  csc: [
+    {q:"csc(30°) = ?", a:["2","1/2","√3","√2"], correct:0},
+    {q:"csc is reciprocal of which?", a:["sin","cos","tan","sec"], correct:0},
+    {q:"csc(90°) = ?", a:["1","0","-1","Undefined"], correct:0},
+    {q:"csc(0°) is", a:["Undefined","0","1","√2"], correct:0},
+    {q:"csc(150°) = ?", a:["2","-2","1/2","-1/2"], correct:0},
+    {q:"If csc(x) = 1, sin(x) = ?", a:["1","0","-1","√2/2"], correct:0},
+    {q:"csc(45°) = ?", a:["√2","2","√3","1/2"], correct:0},
+    {q:"Domain of csc excludes where sin = ?", a:["0","1","-1","√2"], correct:0},
+    {q:"csc is odd or even?", a:["Odd","Even","Neither","Both"], correct:0},
+    {q:"csc(270°) = ?", a:["-1","1","0","Undefined"], correct:0}
+  ],
+  sec: [
+    {q:"sec is reciprocal of which?", a:["cos","sin","tan","csc"], correct:0},
+    {q:"sec(0°) = ?", a:["1","0","-1","Undefined"], correct:0},
+    {q:"sec(60°) = ?", a:["2/√3","√3/2","2","1/2"], correct:2},
+    {q:"sec(90°) is", a:["Undefined","0","1","-1"], correct:0},
+    {q:"sec(180°) = ?", a:["-1","1","0","Undefined"], correct:0},
+    {q:"If sec(x) = -1, cos(x) = ?", a:["-1","1","0","√2/2"], correct:0},
+    {q:"sec(45°) = ?", a:["√2","2","√3","1/2"], correct:0},
+    {q:"Domain of sec excludes where cos = ?", a:["0","1","-1","√2"], correct:0},
+    {q:"sec is even or odd?", a:["Even","Odd","Neither","Both"], correct:0},
+    {q:"sec(120°) = ?", a:["-2/√3","2/√3","-1/2","1/2"], correct:0}
+  ],
+  cot: [
+    {q:"cot is reciprocal of which?", a:["tan","sin","cos","sec"], correct:0},
+    {q:"cot(45°) = ?", a:["1","0","-1","√3"], correct:0},
+    {q:"cot(0°) is", a:["Undefined","0","1","-1"], correct:0},
+    {q:"cot(135°) = ?", a:["-1","1","0","Undefined"], correct:0},
+    {q:"cot(30°) = ?", a:["√3","1/√3","1","√2"], correct:0},
+    {q:"cot(60°) = ?", a:["1/√3","√3","√2","0"], correct:0},
+    {q:"cot is odd or even?", a:["Odd","Even","Neither","Both"], correct:0},
+    {q:"cot(180°) = ?", a:["Undefined","0","1","-1"], correct:1},
+    {q:"cot(210°) = ?", a:["-√3","√3","1","0"], correct:0},
+    {q:"Which identity is true?", a:["cot = cos/sin","cot = sin/cos","cot = 1/sec","cot = tan*sec"], correct:0}
+  ]
+};
+
+/* ----------------------
+   Utilities & State
+   ---------------------- */
+function shuffle(arr){
+  for(let i = arr.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const state = {
+  currentQuiz: 'sin',
+  questions: [],
+  index: 0,
+  score: 0,
+  answered: [],
+  timer: null,
+  seconds: 0
+};
+
+/* ----------------------
+   Audio (WebAudio synth)
+   ---------------------- */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function ding(){
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(880, audioCtx.currentTime);
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.45);
+}
+function buzz(){
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(220, audioCtx.currentTime);
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.2, audioCtx.currentTime + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.6);
+}
+
+/* ----------------------
+   Particle background (canvas)
+   ---------------------- */
+const canvas = document.getElementById('particleLayer');
+const ctx = canvas.getContext('2d');
+let W, H, parts = [];
+function resizeCanvas(){
+  W = canvas.width = canvas.offsetWidth || canvas.clientWidth || window.innerWidth;
+  H = canvas.height = canvas.offsetHeight = canvas.clientHeight || window.innerHeight;
+}
+function makeParticles(n=40){
+  parts = [];
+  const symbols = ['π','sin','cos','tan','θ','√','∑','°','cot','sec'];
+  for(let i=0;i<n;i++){
+    parts.push({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.6,
+      vy: (Math.random()-0.5)*0.6,
+      size: 8 + Math.random()*18,
+      sym: symbols[Math.floor(Math.random()*symbols.length)],
+      rot: Math.random()*Math.PI*2,
+      vr: (Math.random()-0.5)*0.01,
+      alpha: 0.3 + Math.random()*0.6
+    });
+  }
+}
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    if(p.x < -40) p.x = W+40;
+    if(p.x > W+40) p.x = -40;
+    if(p.y < -40) p.y = H+40;
+    if(p.y > H+40) p.y = -40;
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha;
+    ctx.font = `${Math.round(p.size)}px Georgia`;
+    ctx.fillStyle = 'rgba(255,120,120,0.9)';
+    ctx.fillText(p.sym, 0, 0);
+    ctx.restore();
+  });
+  requestAnimationFrame(drawParticles);
+}
+window.addEventListener('resize', ()=>{resizeCanvas(); makeParticles();});
+resizeCanvas(); makeParticles(); requestAnimationFrame(drawParticles);
+
+/* ----------------------
+   Quiz rendering & logic
+   ---------------------- */
+function prepareQuiz(key){
+  state.currentQuiz = key;
+  // deep clone questions
+  state.questions = JSON.parse(JSON.stringify(QUIZZES[key]));
+  // for each q, shuffle choices and recalc correct index
+  state.questions.forEach(q=>{
+    const pair = q.a.map((opt,i)=>({opt,i}));
+    shuffle(pair);
+    q.a = pair.map(p=>p.opt);
+    q.correct = pair.findIndex(p=>p.i === q.correct);
+  });
+  state.index = 0;
+  state.score = 0;
+  state.answered = Array(state.questions.length).fill(null);
+  state.seconds = 0;
+  clearInterval(state.timer);
+  state.timer = setInterval(()=>{state.seconds++; renderTimer();},1000);
+  renderAll();
+}
+
+function renderAll(){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.quiz===state.currentQuiz));
+  document.getElementById('currentTab').textContent = state.currentQuiz;
+  document.getElementById('quizTitle').textContent = state.currentQuiz + ' quiz';
+  document.getElementById('qTotal').textContent = state.questions.length;
+  renderQuestion();
+  renderNav();
+  renderScore();
+}
+
+function renderTimer(){
+  const mm = String(Math.floor(state.seconds/60)).padStart(2,'0');
+  const ss = String(state.seconds%60).padStart(2,'0');
+  document.getElementById('timer').textContent = mm+':'+ss;
+}
+
+function renderQuestion(){
+  const q = state.questions[state.index];
+  document.getElementById('questionText').innerHTML = q ? q.q : 'No question';
+  const optionsEl = document.getElementById('options'); optionsEl.innerHTML = '';
+  if(!q) return;
+  q.a.forEach((opt,i)=>{
+    const btn = document.createElement('div'); btn.className='option'; btn.dataset.i=i;
+    btn.innerHTML = `<div class="choice-letter">${String.fromCharCode(65+i)}</div><div>${opt}</div>`;
+    btn.addEventListener('click', ()=> selectOption(i));
+    optionsEl.appendChild(btn);
+  });
+  document.getElementById('qIndex').textContent = state.index+1;
+  // if already answered, mark
+  const ans = state.answered[state.index];
+  if(ans!==null) markAnswers(ans,true);
+}
+
+function selectOption(i){
+  if(state.answered[state.index]!==null) return;
+  state.answered[state.index] = i;
+  const q = state.questions[state.index];
+  if(i === q.correct){ state.score++; document.getElementById('resultText').textContent = 'Nice! +1'; ding(); }
+  else { document.getElementById('resultText').textContent = `Wrong — answer: ${String.fromCharCode(65+q.correct)}`; buzz(); }
+  markAnswers(i);
+  renderScore();
+}
+
+function markAnswers(picked,justShow=false){
+  const opts = document.querySelectorAll('.option');
+  const q = state.questions[state.index];
+  opts.forEach((el,idx)=>{
+    el.classList.remove('correct','wrong');
+    if(idx===q.correct) el.classList.add('correct');
+    if(picked===idx && idx!==q.correct) el.classList.add('wrong');
+  });
+  const navBtn = document.querySelector(`#navGrid .qbtn[data-q='${state.index}']`);
+  if(navBtn){
+    navBtn.classList.remove('correct','wrong');
+    if(state.answered[state.index]===q.correct) navBtn.classList.add('correct');
+    else navBtn.classList.add('wrong');
+  }
+}
+
+function renderNav(){
+  const navGrid = document.getElementById('navGrid'); navGrid.innerHTML='';
+  state.questions.forEach((_,i)=>{
+    const b = document.createElement('button'); b.className='qbtn'; b.textContent = i+1; b.dataset.q=i;
+    b.addEventListener('click', ()=>{ state.index=i; renderQuestion(); });
+    navGrid.appendChild(b);
+  });
+}
+
+function renderScore(){
+  document.getElementById('score').textContent = state.score;
+  const pct = Math.round((state.score / state.questions.length) * 100);
+  document.getElementById('progBar').style.width = pct + '%';
+  if(state.answered.every(x=>x!==null)){
+    document.getElementById('resultText').textContent = `Finished — ${state.score}/${state.questions.length} (${pct}%)`;
+    clearInterval(state.timer);
+  }
+}
+
+/* ----------------------
+   Controls & tabbing
+   ---------------------- */
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.answered[state.index]===null){
+    state.answered[state.index] = -1; // mark wrong
+    const navBtn = document.querySelector(`#navGrid .qbtn[data-q='${state.index}']`); if(navBtn) navBtn.classList.add('wrong');
+  }
+  if(state.index < state.questions.length-1){ state.index++; renderQuestion(); }
+  else{ clearInterval(state.timer); renderScore(); alert('You finished this quiz — score: '+state.score+'/'+state.questions.length); }
+});
+document.getElementById('revealBtn').addEventListener('click', ()=>{
+  const q = state.questions[state.index];
+  document.querySelectorAll('.option').forEach((el,idx)=>{ if(idx===q.correct) el.classList.add('correct'); });
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{ if(!confirm('Reset this quiz?')) return; prepareQuiz(state.currentQuiz); });
+document.getElementById('shuffleBtn').addEventListener('click', ()=>{ shuffle(state.questions); state.index=0; state.answered=Array(state.questions.length).fill(null); state.score=0; renderAll(); });
+document.getElementById('randomizeOptions').addEventListener('click', ()=>{ state.questions.forEach(q=>{ const pairs = q.a.map((opt,i)=>({opt,i})); shuffle(pairs); q.a = pairs.map(p=>p.opt); q.correct = pairs.findIndex(p=>p.i===q.correct); }); renderQuestion(); renderNav(); });
+document.getElementById('showAnswerKey').addEventListener('click', ()=>{ let key = `Answer key for ${state.currentQuiz}\\n`; state.questions.forEach((q,i)=>{ key += `${i+1}. ${String.fromCharCode(65+q.correct)}\\n`; }); alert(key); });
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{ prepareQuiz(t.dataset.quiz); });
+  t.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') prepareQuiz(t.dataset.quiz); });
+});
+
+/* keyboard shortcuts */
+document.addEventListener('keydown',(e)=>{
+  if(e.key>='1' && e.key<='9'){
+    const idx = Number(e.key)-1;
+    if(idx < document.querySelectorAll('.option').length) selectOption(idx);
+  }
+  if(e.key==='ArrowRight') document.getElementById('nextBtn').click();
+});
+
+/* initialize */
+prepareQuiz('sin');
+
+/* ----------------------
+   Small polish: update document title live
+   ---------------------- */
+const observer = new MutationObserver(()=>{ document.title = `Crimson Trig — ${state.currentQuiz} (${state.score}/${state.questions.length})`; });
+observer.observe(document.getElementById('currentTab'),{childList:true});
+
+/* ensure audio context resumes on user gesture (for browsers that block autoplay) */
+window.addEventListener('click', ()=>{ if(audioCtx.state === 'suspended') audioCtx.resume(); }, {once:true});
+</script>
+</body>
+</html>
+
